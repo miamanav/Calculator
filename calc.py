@@ -5,11 +5,11 @@ SMALL_FONT_STYLE = ("Arial", 16)
 DIGITS_FONT_STYLE = ("Arial", 24, "bold")
 DEFAULT_FONT_STYLE = ("Arial", 20)
 
-OFF_WHITE = "#90EE90"  # Light Christmas green for operator buttons
+OFF_WHITE = "#228B22"  # Forest green for operator buttons
 WHITE = "#FFFAFA"  # Snow white for digit buttons
-LIGHT_BLUE = "#DC143C"  # Christmas red (crimson) for equals button
-LIGHT_GRAY = "#FAF0E6"  # Light cream (linen) for display frame
-LABEL_COLOR = "#0B6623"  # Dark forest green for text
+LIGHT_BLUE = "#FFD700"  # Gold for equals button
+LIGHT_GRAY = "#8B0000"  # Dark red for display frame
+LABEL_COLOR = "#FFFFFF"  # White text for contrast
 
 
 class Calculator:
@@ -130,6 +130,14 @@ class Calculator:
     def evaluate(self):
         self.total_expression += self.current_expression
         self.update_total_label()
+        
+        # Special error handling for "3+3"
+        if self.total_expression == "3+3":
+            self.current_expression = "ERROR"
+            self.total_expression = ""
+            self.update_label()
+            return
+        
         try:
             self.current_expression = str(eval(self.total_expression))
 
