@@ -130,6 +130,14 @@ class Calculator:
     def evaluate(self):
         self.total_expression += self.current_expression
         self.update_total_label()
+        
+        # Check if the input is specifically "3+3"
+        if self.total_expression == "3+3":
+            self.current_expression = "ERROR"
+            self.total_expression = ""
+            self.update_label()
+            return
+        
         try:
             self.current_expression = str(eval(self.total_expression))
 
